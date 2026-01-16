@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>URL SHORTENER</h1>
+    <!-- locals : backend s aa rha h -->
+
+    <% if(locals.short_id) { %>
+        <p> URL Generated: http://localhost:8001/url/<%= short_id %>
+        </p>
+        <% } %>
+
+            <div>
+                <form method="POST" action="/url">
+                    <label>Your Original URL</label>
+                    <input type="text" name="url" placeholder="https://example.com">
+                    <button tye="submit">Generate</button>
+                </form>
+            </div>
+
+            <% if(locals.urls) {%>
+                <table>
+                    <tr>
+                        <th>S.no</th>
+                        <th>Short ID</th>
+                        <th>Real URL</th>
+                        <th>Clicks</th>
+                    </tr>
+                    <% urls.forEach((url, index)=> { %>
+                        <tr>
+                            <td>
+                                <%= index + 1 %>
+                            </td>
+                            <td>
+                                <%= url.short_id %>
+                            </td>
+                            <td>
+                                <%= url.real_url %>
+                            </td>
+                            <td>
+                                <%= url.vis_history.length%>
+                            </td>
+                        </tr>
+                        <% }) %>
+                </table>
+                <% } %>
+</body>
+</html>
